@@ -1,6 +1,6 @@
 import sqlite3
-from flask import Flask, request, redirect
-from markupsafe import escape
+from flask import Flask, request, redirect, render_template
+
 
 app = Flask(__name__)
 
@@ -16,21 +16,10 @@ def uvod():
         spojeni.close()
         return redirect("/")
 
-    html = """<h1>Nákupní seznam</h1>
-    <form method="post">
-        <Input name="surovina">
-        <button>Přidat</button>
-    </form>
-    <ul>"""
-
-    for radek in spojeni.execute("SELECT rowid, nazev FROM nakup"):
-        html += f"""<li>{escape(radek[1])}
-        <form method="post" action="/koupeno/{radek[0]}" style="display:inline">
-            <button>Koupeno</button>
-        </form></li>"""
-
+    polozky = spojeni.execute("SELECT rowid, nazev FROM nakup").fetchall()
     spojeni.close()
-    return html + "</ul>"
+    return render_template("index.html", polozky=polozky)
+
 
 @app.route("/koupeno/<int:cislo>", methods=["POST"])
 def koupeno(cislo):

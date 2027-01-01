@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nákupní seznam</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Nákupní seznam</h1>
+    <form method="post">
+        <input name="surovina">
+        <button>Přidat</button>
+    </form>
+    <ul>
+    {% for radek in polozky %}
+        <li>
+            {{ radek[1] }}
+            <form method="post" action="/koupeno/{{ radek[0] }}">
+                <button>Koupeno</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
