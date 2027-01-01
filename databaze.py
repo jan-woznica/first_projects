@@ -7,6 +7,7 @@ surovina = input("Co koupit? ")
 spojeni.execute("INSERT INTO nakup (nazev) VALUES (?)", (surovina,))
 spojeni.commit()
 
+
 for radek in spojeni.execute("SELECT nazev FROM nakup"):
     print(radek[0])
 

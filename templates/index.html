@@ -9,14 +9,15 @@
 <body>
     <h1>Nákupní seznam</h1>
     <form method="post">
-        <input name="surovina">
+        <input name="surovina" placeholder="Surovina">
+        <input name="mnozstvi" placeholder="Množství">
         <button>Přidat</button>
     </form>
     {% if polozky %}
         <ul>
         {% for radek in polozky %}
           <li>
-                {{ radek[1] }}
+               <span>{{ radek[1] }} {{ radek[2] or ""}}</span>
                <form method="post" action="/koupeno/{{ radek[0] }}">
                     <button>Koupeno</button>
                 </form>
